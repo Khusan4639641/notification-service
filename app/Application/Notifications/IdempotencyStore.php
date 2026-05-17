@@ -1,0 +1,21 @@
+<?php
+
+namespace App\Application\Notifications;
+
+interface IdempotencyStore
+{
+    /**
+     * @param  array<string, mixed>  $value
+     */
+    public function add(string $key, array $value, int $ttlSeconds): bool;
+
+    /**
+     * @return array<string, mixed>|null
+     */
+    public function get(string $key): ?array;
+
+    /**
+     * @param  array<string, mixed>  $value
+     */
+    public function put(string $key, array $value, int $ttlSeconds): void;
+}
